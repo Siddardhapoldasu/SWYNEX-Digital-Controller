@@ -50,32 +50,3 @@ The current testbench computes its expected value using the same Boolean express
 ## Status
 
 RTL and behavioral simulation completed. CSV-based independent validation and final evidence/report are pending.
-
-
-## SWYNEX Task 03 — Testbench Validation
-
-The testbench now includes 18 simulation checks:
-
-- **T01–T16:** supplied practice-data test cases, compared against the expected-output values recorded in the test vectors.
-- **T17:** synthetic unknown-input (`X`) robustness check.
-- **T18:** synthetic high-impedance (`Z`) robustness check.
-
-### Observed simulation result
-
-The completed Vivado behavioral simulation reported:
-
-- Total tests: 18
-- PASS: 18
-- FAIL: 0
-- Overall result: PASS
-
-The T17 and T18 cases are synthetic simulation checks, not records from the supplied CSV. In this Verilog model, the `X` and `Z` values represent simulation states; they are not physical voltage levels. The high-impedance check is documented as an invalid-input robustness check, not as a constraint explicitly defined by the supplied dataset.
-
-### Reproducing the simulation
-
-1. Add `digital_controller.v` as a Design Source in Vivado.
-2. Add `tb_digital_controller.v` as a Simulation Source.
-3. Set `tb_digital_controller` as the simulation top.
-4. Run **Run Behavioral Simulation**.
-5. Review the Tcl Console for the per-test results and final summary.
-
